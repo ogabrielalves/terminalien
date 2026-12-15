@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -99,5 +99,17 @@ describe('ServerSidebar', () => {
     useServersStore.setState({ servers: [], statuses: {} })
     render(<ServerSidebar />)
     expect(screen.getByText(/Nenhum servidor ainda/)).toBeInTheDocument()
+  })
+
+  it('opens the edit and delete dialogs from the server menu', async () => {
+    render(<ServerSidebar />)
+    const name = screen.getAllByRole('button', { name: 'Mais ações' })[0]
+    await userEvent.click(name)
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Editar servidor' }))
+    expect(useWorkspaceStore.getState().editingServerId).not.toBeNull()
+
+    fireEvent.contextMenu(screen.getAllByRole('button', { name: /@/ })[0])
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Excluir servidor' }))
+    expect(useWorkspaceStore.getState().deletingServerId).not.toBeNull()
   })
 })

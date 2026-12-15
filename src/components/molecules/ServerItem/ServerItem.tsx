@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react'
 import { Icon } from '../../atoms/Icon/Icon'
 import { StatusDot } from '../../atoms/StatusDot/StatusDot'
 import type { ConnectionState } from '../../../domain/servers'
@@ -11,11 +12,12 @@ interface ServerItemProps {
   isLocal?: boolean
   isSelected: boolean
   onClick: () => void
+  onContextMenu?: (event: MouseEvent) => void
 }
 
-export function ServerItem({ name, subtitle, trailing, state, isLocal = false, isSelected, onClick }: ServerItemProps) {
+export function ServerItem({ name, subtitle, trailing, state, isLocal = false, isSelected, onClick, onContextMenu }: ServerItemProps) {
   return (
-    <button type="button" className={`${styles.item} ${isSelected ? styles.selected : ''}`} aria-current={isSelected} onClick={onClick}>
+    <button type="button" className={`${styles.item} ${isSelected ? styles.selected : ''}`} aria-current={isSelected} onClick={onClick} onContextMenu={onContextMenu}>
       <span className={styles.icon}>
         <Icon name={isLocal ? 'monitor' : 'server'} />
       </span>

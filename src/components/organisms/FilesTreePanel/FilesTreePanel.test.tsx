@@ -63,9 +63,16 @@ describe('FilesTreePanel', () => {
     expect(screen.getAllByText(/-rw-r--r--/).length).toBeGreaterThan(0)
   })
 
-  it('opens a folder on click and goes back to the previous one', async () => {
+  it('only selects a folder on single click', async () => {
     render(<FilesTreePanel />)
     await userEvent.click(await screen.findByRole('button', { name: /config/ }))
+    expect(screen.getByText('deploy.sh')).toBeInTheDocument()
+    expect(screen.queryByText('application.yml')).not.toBeInTheDocument()
+  })
+
+  it('opens a folder on double click and goes back to the previous one', async () => {
+    render(<FilesTreePanel />)
+    await userEvent.dblClick(await screen.findByRole('button', { name: /config/ }))
     expect(await screen.findByText('application.yml')).toBeInTheDocument()
     expect(screen.queryByText('deploy.sh')).not.toBeInTheDocument()
 

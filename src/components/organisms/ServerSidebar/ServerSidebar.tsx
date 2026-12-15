@@ -6,6 +6,7 @@ import { useServersStore } from '../../../store/serversStore'
 import { useWorkspaceStore } from '../../../store/workspaceStore'
 import { Icon } from '../../atoms/Icon/Icon'
 import { IconButton } from '../../atoms/IconButton/IconButton'
+import { ContextMenu } from '../../molecules/ContextMenu/ContextMenu'
 import { FolderItem } from '../../molecules/FolderItem/FolderItem'
 import { SearchField } from '../../molecules/SearchField/SearchField'
 import { ServerItem } from '../../molecules/ServerItem/ServerItem'
@@ -16,9 +17,10 @@ export function ServerSidebar() {
   const servers = useServersStore((state) => state.servers)
   const statuses = useServersStore((state) => state.statuses)
   const { view, tabs, activeTabId, filesTarget, locations } = useWorkspaceStore()
-  const { setView, setFilesTarget, setLocation, openServerTab, openFilesPanel, openNewServer, toggleSidebar } = useWorkspaceStore()
+  const { setView, setFilesTarget, setLocation, openServerTab, openFilesPanel, openNewServer, openEditServer, openDeleteServer, toggleSidebar } = useWorkspaceStore()
   const [query, setQuery] = useState('')
   const [localHome, setLocalHome] = useState('')
+  const [menu, setMenu] = useState<{ serverId: string; x: number; y: number } | null>(null)
   const groups = useMemo(() => groupServers(servers, query), [servers, query])
   const activeTab = tabs.find((tab) => tab.id === activeTabId)
   const isWorkspace = view === 'workspace'
@@ -63,8 +65,20 @@ export function ServerSidebar() {
               const tab = tabs.find((item) => item.serverId === server.id)
               const currentDirectory = tab ? toDisplayPath(locations[`remote:${tab.id}`] ?? '', tab.home) : ''
               return (
-                <div key={server.id}>
+                <div key={server.id} className={styles.serverBlock}>
+                  <button
+                    type="button"
+                    className={styles.moreButton}
+                    aria-label="Mais ações"
+                    onClick={(event) => {
+                      const rect = event.currentTarget.getBoundingClientRect()
+                      setMenu({ serverId: server.id, x: rect.left, y: rect.bottom + 4 })
+                    }}
+                  >
+                    <Icon name="more" size={16} />
+                  </button>
                   <ServerItem
+                    onContextMenu={(event) => setMenu({ serverId: server.id, x: event.clientX, y: event.clientY })}
                     name={server.name}
                     subtitle={`${server.username}@${server.host}`}
                     trailing={status?.state === 'online' && status.latencyMs !== null ? `${status.latencyMs} ms` : undefined}
@@ -97,6 +111,17 @@ export function ServerSidebar() {
           ))}
         </section>
       </nav>
+      {menu && (
+        <ContextMenu
+          x={menu.x}
+          y={menu.y}
+          onClose={() => setMenu(null)}
+          items={[
+            { label: 'Editar servidor', icon: 'edit', onSelect: () => openEditServer(menu.serverId) },
+            { label: 'Excluir servidor', icon: 'trash', onSelect: () => openDeleteServer(menu.serverId), isDanger: true, hasDividerBefore: true },
+          ]}
+        />
+      )}
       <div className={styles.footer}>
         <button type="button" className={styles.footerButton} disabled title="Em breve">
           <Icon name="key" />

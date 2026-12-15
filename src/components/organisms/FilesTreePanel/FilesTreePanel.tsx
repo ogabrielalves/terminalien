@@ -103,8 +103,8 @@ export function FilesTreePanel() {
               key={entry.path}
               type="button"
               className={`${styles.row} ${visibleSelection?.path === entry.path ? styles.selected : ''}`}
-              onClick={() => (entry.isDir ? directory.openDirectory(entry.path) : setSelected(entry))}
-              onDoubleClick={() => openInEditor(entry)}
+              onClick={() => setSelected(entry)}
+              onDoubleClick={() => (entry.isDir ? directory.openDirectory(entry.path) : openInEditor(entry))}
               onContextMenu={(event) => actions.openEntryMenu(entry, event)}
             >
               {entry.isDir ? <Icon name="folder" strokeWidth={1.6} fill="rgba(123,167,255,0.18)" color="#7ba7ff" /> : <Icon name="file" strokeWidth={1.6} color="#9a9ca4" />}
