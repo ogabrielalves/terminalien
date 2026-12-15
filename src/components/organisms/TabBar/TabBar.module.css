@@ -7,11 +7,6 @@
   flex: none;
 }
 
-.lights {
-  display: flex;
-  margin-right: 10px;
-}
-
 .tab {
   display: flex;
   align-items: center;

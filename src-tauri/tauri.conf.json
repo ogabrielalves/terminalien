@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Terminalien",
+  "productName": "Terminal Alien",
   "version": "0.1.2",
   "identifier": "com.terminalien.app",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Terminalien",
+        "title": "Terminal Alien",
         "width": 1360,
         "height": 860,
         "minWidth": 1040,

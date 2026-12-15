@@ -10,7 +10,6 @@ import { ContextMenu } from '../../molecules/ContextMenu/ContextMenu'
 import { FolderItem } from '../../molecules/FolderItem/FolderItem'
 import { SearchField } from '../../molecules/SearchField/SearchField'
 import { ServerItem } from '../../molecules/ServerItem/ServerItem'
-import { TrafficLights } from '../../molecules/TrafficLights/TrafficLights'
 import styles from './ServerSidebar.module.css'
 
 export function ServerSidebar() {
@@ -46,8 +45,7 @@ export function ServerSidebar() {
 
   return (
     <aside className={styles.sidebar}>
-      <div className={styles.header} data-tauri-drag-region>
-        <TrafficLights />
+      <div className={styles.header}>
         <button type="button" className={styles.title} onClick={() => setView('servers')}>
           Servidores
         </button>

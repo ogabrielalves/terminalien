@@ -9,6 +9,7 @@ import { EditServerDialog } from './components/organisms/EditServerDialog/EditSe
 import { NewServerDialog } from './components/organisms/NewServerDialog/NewServerDialog'
 import { TextEditorDialog } from './components/organisms/TextEditorDialog/TextEditorDialog'
 import { ServerRemovalToast } from './components/organisms/ServerRemovalToast/ServerRemovalToast'
+import { TitleBar } from './components/organisms/TitleBar/TitleBar'
 import { ServerSidebar } from './components/organisms/ServerSidebar/ServerSidebar'
 import { useNativeContextMenuBlock } from './hooks/useNativeContextMenuBlock'
 import { useShortcuts } from './hooks/useShortcuts'
@@ -36,7 +37,7 @@ export default function App() {
 
   return (
     <>
-      <AppShell sidebar={isSidebarOpen ? <ServerSidebar /> : null}>
+      <AppShell titleBar={<TitleBar />} sidebar={isSidebarOpen ? <ServerSidebar /> : null}>
         {view === 'servers' ? <ServersPage /> : view === 'highlights' ? <HighlightsPage /> : <WorkspacePage />}
       </AppShell>
       <NewServerDialog />

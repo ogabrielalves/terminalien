@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const api = vi.hoisted(() => ({ closeWindow: vi.fn(), minimizeWindow: vi.fn(), toggleMaximizeWindow: vi.fn(), connectServer: vi.fn(), disconnectSession: vi.fn() }))
+const api = vi.hoisted(() => ({ connectServer: vi.fn(), disconnectSession: vi.fn() }))
 vi.mock('../../../api/client', () => ({ api }))
 vi.mock('../../organisms/TerminalView/TerminalView', () => ({ TerminalView: ({ tab, isActive }: { tab: { title: string }; isActive: boolean }) => <div data-testid="terminal">{tab.title}:{String(isActive)}</div> }))
 vi.mock('../../organisms/FilesTreePanel/FilesTreePanel', () => ({ FilesTreePanel: () => <aside>painel de arquivos</aside> }))

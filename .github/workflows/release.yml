@@ -60,7 +60,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: Terminalien ${{ github.ref_name }}
+          releaseName: Terminal Alien ${{ github.ref_name }}
           releaseBody: Veja os instaladores abaixo para o seu sistema.
           releaseDraft: true
           prerelease: false

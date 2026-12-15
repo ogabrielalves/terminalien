@@ -10,7 +10,7 @@ export function HighlightsPage() {
 
   return (
     <>
-      <header className={styles.header} data-tauri-drag-region>
+      <header className={styles.header}>
         <div className={styles.titles}>
           <h1>Destaques do terminal</h1>
           <div className={styles.subtitle}>Palavras e padrões que ganham cor, estilo ou animação na saída do terminal.</div>

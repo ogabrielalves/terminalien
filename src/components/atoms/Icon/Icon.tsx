@@ -24,6 +24,7 @@ const GLYPHS = {
   ),
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
+  square: <rect x="6" y="6" width="12" height="12" rx="2.2" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   search: (

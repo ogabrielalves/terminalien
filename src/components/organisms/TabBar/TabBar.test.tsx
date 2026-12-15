@@ -5,9 +5,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const api = vi.hoisted(() => ({
   connectServer: vi.fn(),
   disconnectSession: vi.fn(),
-  closeWindow: vi.fn(),
-  minimizeWindow: vi.fn(),
-  toggleMaximizeWindow: vi.fn(),
 }))
 vi.mock('../../../api/client', () => ({ api }))
 
@@ -55,14 +52,6 @@ describe('TabBar', () => {
     render(<TabBar />)
     await userEvent.click(screen.getByRole('button', { name: 'Nova aba' }))
     expect(useWorkspaceStore.getState().view).toBe('servers')
-  })
-
-  it('shows the window controls only when the sidebar is closed', () => {
-    const { rerender } = render(<TabBar />)
-    expect(screen.queryByRole('button', { name: 'Fechar janela' })).not.toBeInTheDocument()
-    useWorkspaceStore.setState({ isSidebarOpen: false })
-    rerender(<TabBar />)
-    expect(screen.getByRole('button', { name: 'Fechar janela' })).toBeInTheDocument()
   })
 
   it('renders the controls passed as children', () => {

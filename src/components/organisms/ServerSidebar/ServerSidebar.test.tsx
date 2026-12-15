@@ -6,9 +6,6 @@ const api = vi.hoisted(() => ({
   localHome: vi.fn(),
   connectServer: vi.fn(),
   disconnectSession: vi.fn(),
-  closeWindow: vi.fn(),
-  minimizeWindow: vi.fn(),
-  toggleMaximizeWindow: vi.fn(),
 }))
 vi.mock('../../../api/client', () => ({ api }))
 

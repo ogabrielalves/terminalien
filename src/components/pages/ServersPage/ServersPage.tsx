@@ -18,7 +18,7 @@ export function ServersPage() {
 
   return (
     <>
-      <header className={styles.header} data-tauri-drag-region>
+      <header className={styles.header}>
         <div className={styles.titles}>
           <h1>Todos os servidores</h1>
           <div className={styles.summary}>

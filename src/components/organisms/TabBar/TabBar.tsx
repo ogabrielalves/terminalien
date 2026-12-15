@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { useWorkspaceStore, type Tab } from '../../../store/workspaceStore'
 import { IconButton } from '../../atoms/IconButton/IconButton'
 import { StatusDot } from '../../atoms/StatusDot/StatusDot'
-import { TrafficLights } from '../../molecules/TrafficLights/TrafficLights'
 import styles from './TabBar.module.css'
 
 interface TabBarProps {
@@ -12,19 +11,14 @@ interface TabBarProps {
 const dotState = (tab: Tab) => (tab.status === 'connected' ? 'online' : tab.status === 'connecting' ? 'connecting' : 'offline')
 
 export function TabBar({ children }: TabBarProps) {
-  const { tabs, activeTabId, isSidebarOpen, view } = useWorkspaceStore()
+  const { tabs, activeTabId, view } = useWorkspaceStore()
   const { activateTab, closeTab, openServerTab, setView } = useWorkspaceStore()
   const activeTab = tabs.find((tab) => tab.id === activeTabId)
 
   const addTab = () => (activeTab ? void openServerTab(activeTab.serverId, { forceNew: true }) : setView('servers'))
 
   return (
-    <div className={styles.bar} data-tauri-drag-region>
-      {!isSidebarOpen && (
-        <div className={styles.lights}>
-          <TrafficLights />
-        </div>
-      )}
+    <div className={styles.bar}>
       {tabs.map((tab) => {
         const isActive = view === 'workspace' && tab.id === activeTabId
         return (
@@ -38,7 +32,7 @@ export function TabBar({ children }: TabBarProps) {
         )
       })}
       <IconButton label="Nova aba" icon="plus" size={34} strokeWidth={1.9} radius={9} onClick={addTab} />
-      <span className={styles.spacer} data-tauri-drag-region />
+      <span className={styles.spacer} />
       {children}
     </div>
   )

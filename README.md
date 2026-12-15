@@ -1,4 +1,4 @@
-# Terminalien
+# Terminal Alien
 
 Cliente SSH para desktop com terminal em abas, navegador de arquivos via SFTP, servidores salvos e regras de destaque no terminal. Inspirado no MobaXterm, feito com Tauri 2, Rust e React.
 

@@ -17,4 +17,13 @@ describe('AppShell', () => {
     render(<AppShell sidebar={null}>principal</AppShell>)
     expect(screen.getByText('principal')).toBeInTheDocument()
   })
+
+  it('renders the title bar above everything', () => {
+    render(
+      <AppShell titleBar={<div>barra de título</div>} sidebar={null}>
+        principal
+      </AppShell>,
+    )
+    expect(screen.getByText('barra de título')).toBeInTheDocument()
+  })
 })
