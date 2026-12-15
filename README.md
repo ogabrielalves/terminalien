@@ -25,7 +25,6 @@ Cliente SSH para desktop com terminal em abas, navegador de arquivos via SFTP, s
 | --- | --- |
 | Linux | Distribuição com WebKitGTK 4.1 (Ubuntu 22.04 ou superior, Debian 12 ou superior, Fedora 38 ou superior) e um serviço de chaveiro compatível com Secret Service (GNOME Keyring ou KWallet) |
 | Windows | Windows 10 ou superior com WebView2 (já vem no Windows 11) |
-| macOS | macOS 10.15 ou superior |
 
 Hardware sugerido: 4 GB de RAM e 300 MB livres em disco.
 
@@ -56,12 +55,6 @@ Em outras distribuições, instale os pacotes equivalentes. A lista oficial est�
 
 1. Instale o Microsoft C++ Build Tools, marcando a carga "Desenvolvimento para desktop com C++".
 2. Garanta que o WebView2 esteja instalado (já vem no Windows 11).
-
-#### macOS
-
-```bash
-xcode-select --install
-```
 
 #### Node.js e Rust
 
@@ -122,7 +115,6 @@ Os arquivos ficam em `src-tauri/target/release/bundle/`:
 | --- | --- |
 | Linux | `deb/*.deb`, `rpm/*.rpm` e `appimage/*.AppImage` |
 | Windows | `msi/*.msi` e `nsis/*.exe` |
-| macOS | `dmg/*.dmg` e `macos/Terminalien.app` |
 
 O binário solto fica em `src-tauri/target/release/terminalien`.
 
@@ -140,16 +132,16 @@ CARGO_BUILD_JOBS=2 npm run tauri build
 
 ## Publicar uma release no GitHub
 
-O workflow `.github/workflows/release.yml` roda os testes e gera os instaladores de Linux, Windows e macOS (Apple Silicon e Intel). Para disparar:
+O workflow `.github/workflows/release.yml` roda os testes e gera os instaladores de Linux e Windows. Para disparar:
 
 ```bash
 git tag v0.1.0
 git push origin v0.1.0
 ```
 
-A release é criada como rascunho. Revise os arquivos em Releases e publique. Antes de criar uma tag nova, atualize a versão em `package.json` e `src-tauri/tauri.conf.json`.
+A release é criada como rascunho. Revise os arquivos em Releases e publique. Antes de criar uma tag nova, atualize a versão em `package.json`, `src-tauri/tauri.conf.json` e `src-tauri/Cargo.toml`.
 
-Os instaladores não são assinados. Windows e macOS vão exibir um aviso de aplicativo de origem desconhecida na primeira abertura.
+Os instaladores não são assinados. O Windows vai exibir um aviso de aplicativo de origem desconhecida na primeira abertura.
 
 ## Estrutura do projeto
 
