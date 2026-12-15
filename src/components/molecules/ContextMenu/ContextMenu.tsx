@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { Icon, type IconName } from '../../atoms/Icon/Icon'
 import styles from './ContextMenu.module.css'
 
 export interface ContextMenuItem {
   label: string
+  icon?: IconName
   onSelect: () => void
   isDanger?: boolean
   isDisabled?: boolean
@@ -61,6 +63,7 @@ export function ContextMenu({ x, y, items, onClose }: ContextMenuProps) {
               item.onSelect()
             }}
           >
+            {item.icon && <Icon name={item.icon} size={15} strokeWidth={1.8} />}
             {item.label}
           </button>
         </div>

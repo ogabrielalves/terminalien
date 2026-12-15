@@ -1,0 +1,384 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(8, 9, 10, 0.64);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 1000px;
+  height: 100%;
+  max-height: 660px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: var(--bg-panel);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 8px 0 18px;
+  flex: none;
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.fileIcon {
+  display: flex;
+}
+
+.titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.nameText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dirtyDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.place {
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.findButton {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.findBar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  flex: none;
+  border-bottom: 1px solid var(--border-divider);
+  background: var(--bg-dialog);
+}
+
+.findRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.findField {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: var(--bg-app);
+  color: var(--text-dim);
+}
+
+.invalid {
+  border-color: #f87171;
+}
+
+.findField input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.findLabel {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.squareButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: transparent;
+  color: #c3c5cb;
+  cursor: pointer;
+}
+
+.borderless {
+  border-color: transparent;
+}
+
+.toggle {
+  flex: none;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: transparent;
+  color: #c3c5cb;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.toggleOn {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.markAll {
+  flex: none;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(250, 204, 21, 0.14);
+  color: #fcd34d;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.marksLabel {
+  margin-right: 2px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.markChip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 4px 0 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 11.5px;
+  color: var(--text-primary);
+}
+
+.markDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.markText {
+  font-family: var(--font-mono);
+}
+
+.markCount {
+  color: var(--text-dim);
+}
+
+.markRemove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.clearMarks {
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11.5px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--bg-terminal);
+}
+
+.notice {
+  padding: 24px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.canvas {
+  position: relative;
+  min-width: 100%;
+  width: max-content;
+  min-height: 100%;
+  padding: 14px 0 28px;
+}
+
+.lines {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 21px;
+  white-space: pre;
+  color: var(--text-primary);
+}
+
+.line {
+  display: flex;
+  height: 21px;
+}
+
+.gutter {
+  flex: none;
+  width: 48px;
+  padding-right: 12px;
+  text-align: right;
+  user-select: none;
+}
+
+.content {
+  flex: 1;
+}
+
+.badge {
+  flex: none;
+  align-self: center;
+  height: 16px;
+  margin: 0 14px 0 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: rgba(251, 191, 36, 0.2);
+  color: #fcd34d;
+  font-size: 10.5px;
+  line-height: 16px;
+  user-select: none;
+}
+
+.textarea {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  bottom: 28px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 0 48px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 21px;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 52px;
+  padding: 0 12px 0 18px;
+  flex: none;
+  border-top: 1px solid var(--border-divider);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.stats {
+  color: var(--text-dim);
+}
+
+.filterInfo {
+  color: var(--blue);
+}
+
+.smartInfo {
+  color: var(--text-muted);
+}
+
+.dirty {
+  color: var(--amber);
+}
+
+.saved {
+  color: var(--green);
+}
+
+.saveError {
+  color: var(--red-soft);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.hint {
+  color: var(--text-faint);
+}

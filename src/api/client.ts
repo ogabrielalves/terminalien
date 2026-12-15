@@ -28,6 +28,7 @@ export const api = {
   listServers: () => invoke<Server[]>('list_servers'),
   saveServer: (server: ServerDraft, secret?: string) => invoke<Server>('save_server', { server, secret }),
   deleteServer: (id: string) => invoke<void>('delete_server', { id }),
+  forgetServerSecret: (id: string) => invoke<void>('forget_server_secret', { id }),
   probeServer: (host: string, port: number) => invoke<number>('probe_server', { host, port }),
   testConnection: (server: ServerDraft, secret?: string) => invoke<number>('test_connection', { server, secret }),
 
@@ -54,6 +55,8 @@ export const api = {
   localRename: (path: string, newName: string) => invoke<void>('local_rename', { path, newName }),
   localDelete: (path: string, isDir: boolean) => invoke<void>('local_delete', { path, isDir }),
   localCopy: (path: string, destinationDir: string) => invoke<void>('local_copy', { path, destinationDir }),
+  readTextFile: (sessionId: string | null, path: string) => invoke<string>('read_text_file', { sessionId, path }),
+  writeTextFile: (sessionId: string | null, path: string, content: string) => invoke<void>('write_text_file', { sessionId, path, content }),
   localHome: () => invoke<string>('local_home'),
 
   downloadFile: (request: DownloadRequest, onProgress: (progress: TransferProgress) => void) =>

@@ -8,6 +8,7 @@ mod servers;
 mod sftp;
 mod ssh;
 mod state;
+mod text_file;
 
 use servers::ServerStore;
 use state::AppState;
@@ -47,6 +48,9 @@ pub fn run() {
             commands::local_rename,
             commands::local_delete,
             commands::local_copy,
+            commands::forget_server_secret,
+            commands::read_text_file,
+            commands::write_text_file,
         ])
         .run(tauri::generate_context!())
         .expect("failed to run Terminalien");

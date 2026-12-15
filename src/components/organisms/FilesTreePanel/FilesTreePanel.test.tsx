@@ -14,6 +14,7 @@ const api = vi.hoisted(() => ({
 vi.mock('../../../api/client', () => ({ api }))
 
 import type { FileEntry } from '../../../api/types'
+import { useEditorStore } from '../../../store/editorStore'
 import { useServersStore } from '../../../store/serversStore'
 import { useTransfersStore } from '../../../store/transfersStore'
 import { initialWorkspaceState, useWorkspaceStore } from '../../../store/workspaceStore'
@@ -42,6 +43,7 @@ beforeEach(() => {
   )
   api.localList.mockResolvedValue({ path: '/home/gabriel', entries: [entry('build.jar', '/home/gabriel', false, 46 * 1024 * 1024)] })
   useTransfersStore.setState({ active: null, error: null, completedCount: 0 })
+  useEditorStore.setState({ file: null })
   useServersStore.setState({
     servers: [{ id: 's1', name: 'api-prod-01', host: 'h', port: 22, username: 'u', group: 'g', auth: { kind: 'agent' }, initialDir: remoteRoot, pinnedDirs: [], lastAccess: null }],
     statuses: {},
@@ -130,6 +132,12 @@ describe('FilesTreePanel', () => {
 
     await waitFor(() => expect(api.remoteDelete).toHaveBeenCalledWith('x1', `${remoteRoot}/deploy.sh`, false))
     await waitFor(() => expect(api.remoteList.mock.calls.filter(([, path]) => path === remoteRoot).length).toBeGreaterThan(1))
+  })
+
+  it('opens editable files in the editor on double click', async () => {
+    render(<FilesTreePanel />)
+    await userEvent.dblClick(await screen.findByRole('button', { name: /deploy\.sh/ }))
+    expect(useEditorStore.getState().file).toMatchObject({ sessionId: 'x1', name: 'deploy.sh', placeLabel: 'api-prod-01', dirLabel: '~/apps' })
   })
 
   it('collapses itself', async () => {

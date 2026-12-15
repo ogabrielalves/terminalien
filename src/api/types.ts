@@ -16,7 +16,7 @@ export interface Server {
   lastAccess: number | null
 }
 
-export type ServerDraft = Omit<Server, 'id' | 'pinnedDirs' | 'lastAccess'> & { id?: string }
+export type ServerDraft = Omit<Server, 'id' | 'pinnedDirs' | 'lastAccess'> & { id?: string; pinnedDirs?: string[]; lastAccess?: number | null }
 
 export interface FileEntry {
   name: string

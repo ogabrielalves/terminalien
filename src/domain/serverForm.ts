@@ -1,4 +1,4 @@
-import type { ServerDraft } from '../api/types'
+import type { Server, ServerDraft } from '../api/types'
 
 export type AuthKind = 'password' | 'privateKey' | 'agent'
 
@@ -12,6 +12,7 @@ export interface ServerForm {
   keyPath: string
   secret: string
   initialDir: string
+  pinnedDirs: string[]
 }
 
 export const EMPTY_SERVER_FORM: ServerForm = {
@@ -24,19 +25,35 @@ export const EMPTY_SERVER_FORM: ServerForm = {
   keyPath: '',
   secret: '',
   initialDir: '~',
+  pinnedDirs: [],
 }
 
 const isValidPort = (port: string) => /^\d+$/.test(port) && Number(port) >= 1 && Number(port) <= 65535
 
-export function isFormValid(form: ServerForm): boolean {
+export function isFormValid(form: ServerForm, isEditing = false): boolean {
   const hasIdentity = [form.name, form.host, form.username].every((value) => value.trim() !== '')
   if (!hasIdentity || !isValidPort(form.port)) return false
-  if (form.authKind === 'password') return form.secret !== ''
+  if (form.authKind === 'password') return isEditing || form.secret !== ''
   if (form.authKind === 'privateKey') return form.keyPath.trim() !== ''
   return true
 }
 
-export function toDraft(form: ServerForm): ServerDraft {
+export function formFromServer(server: Server): ServerForm {
+  return {
+    name: server.name,
+    host: server.host,
+    port: String(server.port),
+    username: server.username,
+    group: server.group,
+    authKind: server.auth.kind,
+    keyPath: server.auth.kind === 'privateKey' ? server.auth.keyPath : '',
+    secret: '',
+    initialDir: server.initialDir,
+    pinnedDirs: server.pinnedDirs,
+  }
+}
+
+export function toDraft(form: ServerForm, existing?: Server): ServerDraft {
   const auth =
     form.authKind === 'password'
       ? ({ kind: 'password' } as const)
@@ -51,5 +68,6 @@ export function toDraft(form: ServerForm): ServerDraft {
     group: form.group,
     auth,
     initialDir: form.initialDir.trim() || '~',
+    ...(existing && { id: existing.id, lastAccess: existing.lastAccess, pinnedDirs: form.pinnedDirs }),
   }
 }

@@ -12,6 +12,8 @@ Cliente SSH para desktop com terminal em abas, navegador de arquivos via SFTP, s
 - Painel de arquivos ao lado do terminal e modo de dois painéis (Meu PC e servidor), com envio e download.
 - Navegação com voltar, subir, caminho editável à mão, ordenação por coluna e permissões dos itens.
 - Botão direito em arquivos e pastas: renomear, excluir, copiar nome, copiar diretório, copiar e colar.
+- Editor de texto em janela para arquivos como `.txt`, `.log` e `.env` (duplo clique), com localizar, filtro de linhas, marcações coloridas e salvar com `Ctrl+S`.
+- Editar e excluir servidores pelo menu de cada cartão, com confirmação por nome e opção de desfazer.
 - Regras de destaque no terminal (erros, avisos, comandos perigosos, IPs, caminhos) com cor, fundo e animação.
 - Atalhos: `Ctrl+B` servidores, `Ctrl+J` arquivos, `Ctrl+Shift+F` modo foco.
 
@@ -180,7 +182,7 @@ As regras de código do projeto estão em `CLAUDE.md`.
 ## Limitações conhecidas
 
 - Envio e download funcionam com arquivos. Pastas ainda não são transferidas.
-- Não há tela para editar ou excluir servidores salvos.
+- O editor abre arquivos de texto UTF-8 de até 1 MB.
 - O negrito das regras de destaque aparece só na pré-visualização, não no terminal.
 - Copiar e colar entre itens do servidor usa `cp -R` por SSH e precisa de shell no servidor.
 - A tela de chaves SSH ainda não existe.

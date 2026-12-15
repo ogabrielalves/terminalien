@@ -4,6 +4,7 @@ import type { SortKey } from '../../../domain/sort'
 import { summarizeSelection } from '../../../domain/format'
 import { useDirectory, type DirectorySource } from '../../../hooks/useDirectory'
 import { useEntryActions } from '../../../hooks/useEntryActions'
+import { useOpenInEditor } from '../../../hooks/useOpenInEditor'
 import { Icon, type IconName } from '../../atoms/Icon/Icon'
 import { IconButton } from '../../atoms/IconButton/IconButton'
 import { FileListRow } from '../../molecules/FileListRow/FileListRow'
@@ -34,6 +35,7 @@ const columnsFor = (permissionsLabel: string): [string, SortKey][] => [
 export function FilePane({ title, subtitle, icon, source, initialPath, formatPath, emptyNotice, permissionsLabel, onCollapse, onSelectionChange }: FilePaneProps) {
   const directory = useDirectory(source, initialPath)
   const columns = columnsFor(permissionsLabel)
+  const openInEditor = useOpenInEditor({ sessionId: source?.sessionId ?? null, placeLabel: title, dirLabel: formatPath(directory.path) })
   const actions = useEntryActions({ sessionId: source?.sessionId ?? null, currentDir: directory.path, onChanged: directory.refresh, onError: directory.reportError })
   const [selectedPaths, setSelectedPaths] = useState<string[]>([])
   const selectedEntries = useMemo(() => directory.entries.filter((entry) => selectedPaths.includes(entry.path)), [directory.entries, selectedPaths])
@@ -74,7 +76,7 @@ export function FilePane({ title, subtitle, icon, source, initialPath, formatPat
             entry={entry}
             isSelected={selectedPaths.includes(entry.path)}
             onClick={(event) => select(entry, event)}
-            onDoubleClick={() => entry.isDir && directory.openDirectory(entry.path)}
+            onDoubleClick={() => (entry.isDir ? directory.openDirectory(entry.path) : openInEditor(entry))}
             onContextMenu={(event) => actions.openEntryMenu(entry, event)}
           />
         ))}

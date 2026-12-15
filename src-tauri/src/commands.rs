@@ -4,7 +4,7 @@ use crate::local_fs::{expand_home, home_dir};
 use crate::servers::Server;
 use crate::sftp::TransferProgress;
 use crate::state::{AppState, Session};
-use crate::{local_fs, probe, secrets, sftp, ssh};
+use crate::{local_fs, probe, secrets, sftp, ssh, text_file};
 use russh::{ChannelMsg, Disconnect};
 use serde::Serialize;
 use std::path::Path;
@@ -50,7 +50,11 @@ pub fn save_server(state: State<'_, AppState>, server: Server, secret: Option<St
 
 #[tauri::command]
 pub fn delete_server(state: State<'_, AppState>, id: String) -> AppResult<()> {
-    state.servers.lock().unwrap().remove(&id)?;
+    state.servers.lock().unwrap().remove(&id)
+}
+
+#[tauri::command]
+pub fn forget_server_secret(id: String) -> AppResult<()> {
     secrets::remove(&id)
 }
 
@@ -257,4 +261,26 @@ pub fn local_delete(path: String, is_dir: bool) -> AppResult<()> {
 pub fn local_copy(path: String, destination_dir: String) -> AppResult<()> {
     let home = home_dir()?;
     local_fs::copy_entry(&expand_home(&path, &home), &expand_home(&destination_dir, &home))
+}
+
+#[tauri::command]
+pub async fn read_text_file(state: State<'_, AppState>, session_id: Option<String>, path: String) -> AppResult<String> {
+    let Some(session_id) = session_id else {
+        return text_file::read_local(&expand_home(&path, &home_dir()?));
+    };
+    let session = state.session(&session_id)?;
+    let sftp = session.sftp()?;
+    let remote_path = session.resolve(&path);
+    text_file::ensure_size_allowed(sftp.metadata(remote_path.as_str()).await?.size.unwrap_or(0))?;
+    text_file::decode_text(sftp.read(remote_path).await?)
+}
+
+#[tauri::command]
+pub async fn write_text_file(state: State<'_, AppState>, session_id: Option<String>, path: String, content: String) -> AppResult<()> {
+    let Some(session_id) = session_id else {
+        return text_file::write_local(&expand_home(&path, &home_dir()?), &content);
+    };
+    let session = state.session(&session_id)?;
+    session.sftp()?.write(session.resolve(&path), content.as_bytes()).await?;
+    Ok(())
 }

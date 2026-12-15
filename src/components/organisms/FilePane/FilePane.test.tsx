@@ -6,6 +6,7 @@ const api = vi.hoisted(() => ({ localList: vi.fn(), remoteList: vi.fn(), localCr
 vi.mock('../../../api/client', () => ({ api }))
 
 import type { FileEntry } from '../../../api/types'
+import { useEditorStore } from '../../../store/editorStore'
 import { initialWorkspaceState, useWorkspaceStore } from '../../../store/workspaceStore'
 import { FilePane } from './FilePane'
 
@@ -33,6 +34,7 @@ beforeEach(() => {
   Object.values(api).forEach((mock) => mock.mockReset())
   api.localList.mockImplementation(async (path: string) => ({ path, entries: path === '/home/g' ? [entry('docs', true), entry('a.txt'), entry('b.txt', false, 2048)] : [entry('inner.txt')] }))
   useWorkspaceStore.setState(initialWorkspaceState)
+  useEditorStore.setState({ file: null })
 })
 
 describe('FilePane', () => {
@@ -146,5 +148,11 @@ describe('FilePane', () => {
     await userEvent.type(input, '/home/g/docs{Enter}')
     expect(await screen.findByText('inner.txt')).toBeInTheDocument()
     expect(api.localList).toHaveBeenLastCalledWith('/home/g/docs')
+  })
+
+  it('opens text files in the editor on double click but not other files', async () => {
+    renderPane()
+    await userEvent.dblClick(await screen.findByRole('button', { name: /a\.txt/ }))
+    expect(useEditorStore.getState().file).toMatchObject({ name: 'a.txt', path: '/home/g/a.txt', placeLabel: 'Meu PC', dirLabel: '/home/g' })
   })
 })

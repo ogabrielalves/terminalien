@@ -5,6 +5,7 @@ const api = vi.hoisted(() => ({
   listServers: vi.fn(),
   saveServer: vi.fn(),
   deleteServer: vi.fn(),
+  forgetServerSecret: vi.fn(),
   probeServer: vi.fn(),
 }))
 vi.mock('../api/client', () => ({ api }))
@@ -26,7 +27,7 @@ const server = (id: string, name = id): Server => ({
 
 beforeEach(() => {
   Object.values(api).forEach((mock) => mock.mockReset())
-  useServersStore.setState({ servers: [], statuses: {} })
+  useServersStore.setState({ servers: [], statuses: {}, pendingRemoval: null })
 })
 
 describe('serversStore', () => {
@@ -64,10 +65,47 @@ describe('serversStore', () => {
     expect(useServersStore.getState().servers.map((item) => item.name)).toEqual(['renamed'])
   })
 
-  it('removes servers', async () => {
+  it('removes servers but keeps the secret until the removal is finalized', async () => {
     useServersStore.setState({ servers: [server('a'), server('b')] })
     await useServersStore.getState().remove('a')
+
     expect(api.deleteServer).toHaveBeenCalledWith('a')
     expect(useServersStore.getState().servers.map((item) => item.id)).toEqual(['b'])
+    expect(useServersStore.getState().pendingRemoval?.server.id).toBe('a')
+    expect(api.forgetServerSecret).not.toHaveBeenCalled()
+
+    await useServersStore.getState().finalizeRemoval()
+    expect(api.forgetServerSecret).toHaveBeenCalledWith('a')
+    expect(useServersStore.getState().pendingRemoval).toBeNull()
+  })
+
+  it('restores a removed server at its previous position', async () => {
+    api.probeServer.mockResolvedValue(1)
+    api.saveServer.mockImplementation(async (value: Server) => value)
+    useServersStore.setState({ servers: [server('a'), server('b'), server('c')] })
+    await useServersStore.getState().remove('b')
+
+    await useServersStore.getState().undoRemoval()
+
+    expect(useServersStore.getState().servers.map((item) => item.id)).toEqual(['a', 'b', 'c'])
+    expect(useServersStore.getState().pendingRemoval).toBeNull()
+    expect(api.forgetServerSecret).not.toHaveBeenCalled()
+  })
+
+  it('finalizes the previous removal before starting another', async () => {
+    useServersStore.setState({ servers: [server('a'), server('b')] })
+    await useServersStore.getState().remove('a')
+    await useServersStore.getState().remove('b')
+
+    expect(api.forgetServerSecret).toHaveBeenCalledWith('a')
+    expect(useServersStore.getState().pendingRemoval?.server.id).toBe('b')
+  })
+
+  it('ignores undo and finalize without a pending removal and unknown ids', async () => {
+    await useServersStore.getState().undoRemoval()
+    await useServersStore.getState().finalizeRemoval()
+    await useServersStore.getState().remove('missing')
+    expect(api.saveServer).not.toHaveBeenCalled()
+    expect(api.deleteServer).not.toHaveBeenCalled()
   })
 })

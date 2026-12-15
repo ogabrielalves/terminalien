@@ -10,7 +10,7 @@ const ALL = 'Todos'
 
 export function ServersPage() {
   const { servers, statuses, refreshStatuses } = useServersStore()
-  const { openServerTab, openNewServer } = useWorkspaceStore()
+  const { openServerTab, openNewServer, openEditServer, openDeleteServer } = useWorkspaceStore()
   const [filter, setFilter] = useState(ALL)
   const groups = useMemo(() => groupServers(servers), [servers])
   const visible = filter === ALL ? servers : servers.filter((server) => server.group === filter)
@@ -46,6 +46,8 @@ export function ServersPage() {
             onOpenTerminal={() => void openServerTab(server.id, { mode: 'terminal' })}
             onOpenFiles={() => void openServerTab(server.id, { mode: 'files' })}
             onRetry={() => void refreshStatuses([server.id])}
+            onEdit={() => openEditServer(server.id)}
+            onDelete={() => openDeleteServer(server.id)}
           />
         ))}
       </div>

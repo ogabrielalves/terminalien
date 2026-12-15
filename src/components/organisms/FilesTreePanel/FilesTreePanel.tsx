@@ -5,6 +5,7 @@ import { toDisplayPath } from '../../../domain/paths'
 import type { SortKey } from '../../../domain/sort'
 import { useDirectory } from '../../../hooks/useDirectory'
 import { useEntryActions } from '../../../hooks/useEntryActions'
+import { useOpenInEditor } from '../../../hooks/useOpenInEditor'
 import { useServersStore } from '../../../store/serversStore'
 import { useTransfersStore } from '../../../store/transfersStore'
 import { useWorkspaceStore, type FilesTarget } from '../../../store/workspaceStore'
@@ -55,6 +56,7 @@ export function FilesTreePanel() {
   const destinationLabel = isRemote ? destinationDir : `${activeTab?.title}:${toDisplayPath(destinationDir, activeTab?.home ?? '')}`
   const canTransfer = selected !== null && !selected.isDir && activeTab?.sessionId != null
   const displayPath = isRemote ? toDisplayPath(directory.path, activeTab?.home ?? '') : directory.path
+  const openInEditor = useOpenInEditor({ sessionId, placeLabel: isRemote ? (activeTab?.title ?? 'Servidor') : 'Meu PC', dirLabel: displayPath })
   const visibleSelection = selected && directory.entries.some((entry) => entry.path === selected.path) ? selected : null
 
   const transfer = () => {
@@ -102,6 +104,7 @@ export function FilesTreePanel() {
               type="button"
               className={`${styles.row} ${visibleSelection?.path === entry.path ? styles.selected : ''}`}
               onClick={() => (entry.isDir ? directory.openDirectory(entry.path) : setSelected(entry))}
+              onDoubleClick={() => openInEditor(entry)}
               onContextMenu={(event) => actions.openEntryMenu(entry, event)}
             >
               {entry.isDir ? <Icon name="folder" strokeWidth={1.6} fill="rgba(123,167,255,0.18)" color="#7ba7ff" /> : <Icon name="file" strokeWidth={1.6} color="#9a9ca4" />}

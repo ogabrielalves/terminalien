@@ -32,6 +32,8 @@ interface WorkspaceState {
   isLocalPaneOpen: boolean
   isRemotePaneOpen: boolean
   isNewServerOpen: boolean
+  editingServerId: string | null
+  deletingServerId: string | null
   filesTarget: FilesTarget
   tabs: Tab[]
   activeTabId: string | null
@@ -48,6 +50,10 @@ interface WorkspaceState {
   openFilesPanel: () => void
   openNewServer: () => void
   closeNewServer: () => void
+  openEditServer: (id: string) => void
+  closeEditServer: () => void
+  openDeleteServer: (id: string) => void
+  closeDeleteServer: () => void
   openServerTab: (serverId: string, options?: OpenTabOptions) => Promise<void>
   activateTab: (tabId: string) => void
   closeTab: (tabId: string) => void
@@ -65,6 +71,8 @@ export const initialWorkspaceState = {
   isLocalPaneOpen: true,
   isRemotePaneOpen: true,
   isNewServerOpen: false,
+  editingServerId: null as string | null,
+  deletingServerId: null as string | null,
   filesTarget: 'remote' as FilesTarget,
   tabs: [] as Tab[],
   activeTabId: null as string | null,
@@ -142,6 +150,11 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => {
       set((state) => ({
         tabs: state.tabs.map((tab) => (tab.sessionId === sessionId ? { ...tab, status: 'closed' } : tab)),
       })),
+
+    openEditServer: (id) => set({ editingServerId: id }),
+    closeEditServer: () => set({ editingServerId: null }),
+    openDeleteServer: (id) => set({ deletingServerId: id }),
+    closeDeleteServer: () => set({ deletingServerId: null }),
 
     setLocation: (key, path) => set((state) => ({ locations: { ...state.locations, [key]: path } })),
 

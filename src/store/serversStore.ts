@@ -4,12 +4,20 @@ import type { Server, ServerDraft } from '../api/types'
 import { errorMessage } from '../domain/errors'
 import type { ServerStatus } from '../domain/servers'
 
+export interface PendingRemoval {
+  server: Server
+  index: number
+}
+
 interface ServersState {
   servers: Server[]
+  pendingRemoval: PendingRemoval | null
   statuses: Record<string, ServerStatus>
   load: () => Promise<void>
   save: (draft: ServerDraft, secret?: string) => Promise<Server>
   remove: (id: string) => Promise<void>
+  undoRemoval: () => Promise<void>
+  finalizeRemoval: () => Promise<void>
   refreshStatuses: (ids?: string[]) => Promise<void>
 }
 
@@ -18,6 +26,7 @@ const CONNECTING: ServerStatus = { state: 'connecting', latencyMs: null, error: 
 export const useServersStore = create<ServersState>((set, get) => ({
   servers: [],
   statuses: {},
+  pendingRemoval: null,
 
   load: async () => {
     set({ servers: await api.listServers() })
@@ -36,8 +45,35 @@ export const useServersStore = create<ServersState>((set, get) => ({
   },
 
   remove: async (id) => {
+    await get().finalizeRemoval()
+    const index = get().servers.findIndex((server) => server.id === id)
+    if (index < 0) return
+    const server = get().servers[index]
     await api.deleteServer(id)
-    set((state) => ({ servers: state.servers.filter((server) => server.id !== id) }))
+    set((state) => ({ servers: state.servers.filter((item) => item.id !== id), pendingRemoval: { server, index } }))
+  },
+
+  undoRemoval: async () => {
+    const pending = get().pendingRemoval
+    if (!pending) return
+    const restored = await api.saveServer(pending.server)
+    set((state) => {
+      const servers = [...state.servers]
+      servers.splice(pending.index, 0, restored)
+      return { servers, pendingRemoval: null }
+    })
+    void get().refreshStatuses([restored.id])
+  },
+
+  finalizeRemoval: async () => {
+    const pending = get().pendingRemoval
+    if (!pending) return
+    set({ pendingRemoval: null })
+    try {
+      await api.forgetServerSecret(pending.server.id)
+    } catch {
+      return
+    }
   },
 
   refreshStatuses: async (ids) => {

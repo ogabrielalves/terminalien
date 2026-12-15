@@ -17,7 +17,7 @@ const server: Server = {
   lastAccess: null,
 }
 
-const handlers = () => ({ onOpenTerminal: vi.fn(), onOpenFiles: vi.fn(), onRetry: vi.fn() })
+const handlers = () => ({ onOpenTerminal: vi.fn(), onOpenFiles: vi.fn(), onRetry: vi.fn(), onEdit: vi.fn(), onDelete: vi.fn() })
 
 describe('ServerCard', () => {
   it('shows identity, status and pinned folders', () => {
@@ -46,5 +46,29 @@ describe('ServerCard', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
     expect(callbacks.onRetry).toHaveBeenCalled()
+  })
+
+  it('opens the actions menu and edits the server', async () => {
+    const callbacks = handlers()
+    render(<ServerCard server={server} status={{ state: 'online', latencyMs: 12, error: null }} {...callbacks} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Mais ações de api-prod-01' }))
+    expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual(['Editar servidor', 'Excluir servidor'])
+
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Editar servidor' }))
+    expect(callbacks.onEdit).toHaveBeenCalled()
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+  })
+
+  it('asks to delete from the menu and closes it when the button is pressed again', async () => {
+    const callbacks = handlers()
+    render(<ServerCard server={server} status={{ state: 'offline', latencyMs: null, error: null }} {...callbacks} />)
+    const button = screen.getByRole('button', { name: 'Mais ações de api-prod-01' })
+    await userEvent.click(button)
+    await userEvent.click(button)
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+
+    await userEvent.click(button)
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Excluir servidor' }))
+    expect(callbacks.onDelete).toHaveBeenCalled()
   })
 })

@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import type { Server } from '../../../api/types'
 import { formatLastAccess } from '../../../domain/format'
 import { formatServerAddress, formatStatusLabel, type ServerStatus } from '../../../domain/servers'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import { StatusDot } from '../../atoms/StatusDot/StatusDot'
+import { ContextMenu } from '../../molecules/ContextMenu/ContextMenu'
 import styles from './ServerCard.module.css'
 
 interface ServerCardProps {
@@ -12,9 +14,21 @@ interface ServerCardProps {
   onOpenTerminal: () => void
   onOpenFiles: () => void
   onRetry: () => void
+  onEdit: () => void
+  onDelete: () => void
 }
 
-export function ServerCard({ server, status, onOpenTerminal, onOpenFiles, onRetry }: ServerCardProps) {
+const MENU_WIDTH = 196
+
+export function ServerCard({ server, status, onOpenTerminal, onOpenFiles, onRetry, onEdit, onDelete }: ServerCardProps) {
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null)
+
+  const toggleMenu = (button: HTMLElement) => {
+    if (menu) return setMenu(null)
+    const rect = button.getBoundingClientRect()
+    setMenu({ x: rect.right - MENU_WIDTH, y: rect.bottom + 4 })
+  }
+
   return (
     <article className={styles.card}>
       <div className={styles.top}>
@@ -29,6 +43,17 @@ export function ServerCard({ server, status, onOpenTerminal, onOpenFiles, onRetr
           <StatusDot state={status.state} size={7} />
           {formatStatusLabel(status)}
         </span>
+        <button
+          type="button"
+          className={`${styles.menuButton} ${menu ? styles.menuOpen : ''}`}
+          aria-label={`Mais ações de ${server.name}`}
+          aria-haspopup="menu"
+          title="Mais ações"
+          onMouseDown={(event) => event.stopPropagation()}
+          onClick={(event) => toggleMenu(event.currentTarget)}
+        >
+          <Icon name="more" size={16} />
+        </button>
       </div>
       <div className={styles.pinned}>
         <span className={styles.sectionLabel}>Pastas fixadas</span>
@@ -61,6 +86,17 @@ export function ServerCard({ server, status, onOpenTerminal, onOpenFiles, onRetr
           </>
         )}
       </div>
+      {menu && (
+        <ContextMenu
+          x={menu.x}
+          y={menu.y}
+          onClose={() => setMenu(null)}
+          items={[
+            { label: 'Editar servidor', icon: 'edit', onSelect: onEdit },
+            { label: 'Excluir servidor', icon: 'trash', onSelect: onDelete, isDanger: true, hasDividerBefore: true },
+          ]}
+        />
+      )}
     </article>
   )
 }

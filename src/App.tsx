@@ -4,7 +4,11 @@ import { AppShell } from './components/templates/AppShell/AppShell'
 import { HighlightsPage } from './components/pages/HighlightsPage/HighlightsPage'
 import { ServersPage } from './components/pages/ServersPage/ServersPage'
 import { WorkspacePage } from './components/pages/WorkspacePage/WorkspacePage'
+import { DeleteServerDialog } from './components/organisms/DeleteServerDialog/DeleteServerDialog'
+import { EditServerDialog } from './components/organisms/EditServerDialog/EditServerDialog'
 import { NewServerDialog } from './components/organisms/NewServerDialog/NewServerDialog'
+import { TextEditorDialog } from './components/organisms/TextEditorDialog/TextEditorDialog'
+import { ServerRemovalToast } from './components/organisms/ServerRemovalToast/ServerRemovalToast'
 import { ServerSidebar } from './components/organisms/ServerSidebar/ServerSidebar'
 import { useNativeContextMenuBlock } from './hooks/useNativeContextMenuBlock'
 import { useShortcuts } from './hooks/useShortcuts'
@@ -36,6 +40,10 @@ export default function App() {
         {view === 'servers' ? <ServersPage /> : view === 'highlights' ? <HighlightsPage /> : <WorkspacePage />}
       </AppShell>
       <NewServerDialog />
+      <EditServerDialog />
+      <DeleteServerDialog />
+      <ServerRemovalToast />
+      <TextEditorDialog />
     </>
   )
 }

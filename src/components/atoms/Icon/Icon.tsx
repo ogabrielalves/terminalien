@@ -65,6 +65,15 @@ const GLYPHS = {
   refresh: <path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5" />,
   download: <path d="M12 5v11m0 0-4-4m4 4 4-4M5 15v3a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-3" />,
   upload: <path d="M12 16V5m0 0-4 4m4-4 4 4M5 15v3a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-3" />,
+  edit: <path d="M4.5 19.5 5 15 15.5 4.5a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L9 19l-4.5.5z" />,
+  trash: <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1.5 1.5 0 0 0 1.5 1.4h7a1.5 1.5 0 0 0 1.5-1.4L18 7M9 7V4.5h6V7" />,
+  more: (
+    <>
+      <circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none" />
+      <circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none" />
+    </>
+  ),
   terminal: <path d="m5 8 5 4-5 4M12 17h7" />,
   arrowRight: <path d="M5 12h14m0 0-5-5m5 5-5 5" />,
   arrowLeft: <path d="M19 12H5m0 0 5-5m-5 5 5 5" />,

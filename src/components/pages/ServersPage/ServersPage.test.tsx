@@ -65,4 +65,15 @@ describe('ServersPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Novo servidor' }))
     expect(useWorkspaceStore.getState().isNewServerOpen).toBe(true)
   })
+
+  it('opens the edit and delete dialogs from the card menu', async () => {
+    render(<ServersPage />)
+    await userEvent.click(screen.getByRole('button', { name: 'Mais ações de api-prod-01' }))
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Editar servidor' }))
+    expect(useWorkspaceStore.getState().editingServerId).toBe('a')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Mais ações de staging-api' }))
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Excluir servidor' }))
+    expect(useWorkspaceStore.getState().deletingServerId).toBe('b')
+  })
 })
