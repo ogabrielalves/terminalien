@@ -1,5 +1,5 @@
 use crate::error::{AppError, AppResult};
-use crate::files::{format_mode, sort_entries, unique_copy_name, validate_entry_name, DirectoryListing, FileEntry};
+use crate::files::{sort_entries, unique_copy_name, validate_entry_name, DirectoryListing, FileEntry};
 use std::path::{Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
@@ -20,7 +20,7 @@ pub fn expand_home(path: &str, home: &Path) -> PathBuf {
 #[cfg(unix)]
 fn local_permissions(metadata: &std::fs::Metadata) -> String {
     use std::os::unix::fs::PermissionsExt;
-    format_mode(Some(metadata.permissions().mode()), metadata.is_dir())
+    crate::files::format_mode(Some(metadata.permissions().mode()), metadata.is_dir())
 }
 
 #[cfg(not(unix))]

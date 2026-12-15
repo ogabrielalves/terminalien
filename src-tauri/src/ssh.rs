@@ -4,6 +4,7 @@ use crate::probe::describe_connect_error;
 use crate::servers::{AuthMethod, Server};
 use russh::client::{self, Handle, Msg};
 use russh::keys::agent::client::AgentClient;
+use russh::keys::agent::client::AgentStream;
 use russh::keys::agent::AgentIdentity;
 use russh::keys::known_hosts::learn_known_hosts;
 use russh::keys::{check_known_hosts, load_secret_key, PrivateKeyWithHashAlg, PublicKeyOrCertificate};
@@ -15,6 +16,8 @@ use std::time::Duration;
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 const KEEPALIVE_INTERVAL: Duration = Duration::from_secs(30);
 const TERMINAL_TYPE: &str = "xterm-256color";
+#[cfg(windows)]
+const WINDOWS_AGENT_PIPE: &str = r"\\.\pipe\openssh-ssh-agent";
 
 pub struct HostKeyHandler {
     host: String,
@@ -96,10 +99,24 @@ async fn authenticate(handle: &mut Handle<HostKeyHandler>, server: &Server, secr
     }
 }
 
-async fn authenticate_with_agent(handle: &mut Handle<HostKeyHandler>, username: &str) -> AppResult<bool> {
-    let mut agent = AgentClient::connect_env()
+#[cfg(unix)]
+async fn connect_agent() -> AppResult<AgentClient<Box<dyn AgentStream + Send + Unpin>>> {
+    let agent = AgentClient::connect_env()
         .await
         .map_err(|_| AppError::message("Agente SSH não encontrado. Verifique a variável SSH_AUTH_SOCK."))?;
+    Ok(agent.dynamic())
+}
+
+#[cfg(windows)]
+async fn connect_agent() -> AppResult<AgentClient<Box<dyn AgentStream + Send + Unpin>>> {
+    let agent = AgentClient::connect_named_pipe(WINDOWS_AGENT_PIPE)
+        .await
+        .map_err(|_| AppError::message("Agente SSH não encontrado. Inicie o serviço OpenSSH Authentication Agent do Windows."))?;
+    Ok(agent.dynamic())
+}
+
+async fn authenticate_with_agent(handle: &mut Handle<HostKeyHandler>, username: &str) -> AppResult<bool> {
+    let mut agent = connect_agent().await?;
     let hash_alg = handle.best_supported_rsa_hash().await?.flatten();
     for identity in agent.request_identities().await? {
         let AgentIdentity::PublicKey { key, .. } = identity else {
