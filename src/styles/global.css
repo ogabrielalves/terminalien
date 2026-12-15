@@ -1,0 +1,79 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+input::placeholder {
+  color: var(--text-faint);
+}
+
+@keyframes hlpulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--c);
+  }
+  100% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
+@keyframes hlblink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes hlglow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 12px var(--c);
+  }
+}
+
+.an-pulse {
+  animation: hlpulse 1.8s ease-out infinite;
+}
+
+.an-blink {
+  animation: hlblink 1.2s steps(2, end) infinite;
+}
+
+.an-glow {
+  animation: hlglow 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .an-pulse,
+  .an-blink,
+  .an-glow {
+    animation: none;
+  }
+}

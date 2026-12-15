@@ -1,0 +1,96 @@
+.modes {
+  margin-right: 8px;
+}
+
+.toggles {
+  display: flex;
+  gap: 6px;
+}
+
+.terminalArea {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+
+.empty {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-terminal);
+  color: var(--text-dim);
+  font-size: 13.5px;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.hint {
+  margin-bottom: 8px !important;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+.panes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding: 4px 16px 16px;
+}
+
+.transferButtons {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 64px;
+}
+
+.transferButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 64px;
+  height: 60px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: var(--bg-button);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.transferButton:hover:not(:disabled) {
+  background: var(--bg-selected);
+}
+
+.transferButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.noPane {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  color: var(--text-dim);
+  font-size: 13px;
+}

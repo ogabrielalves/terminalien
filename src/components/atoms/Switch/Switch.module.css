@@ -1,0 +1,40 @@
+.hitArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 34px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 10px;
+  background: #44454b;
+}
+
+.on {
+  justify-content: flex-end;
+  background: var(--accent);
+}
+
+.knob {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.hitArea:focus-visible .track {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}

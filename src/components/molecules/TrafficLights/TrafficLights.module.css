@@ -1,0 +1,30 @@
+.group {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.light {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.close {
+  background: #ff5f57;
+}
+
+.minimize {
+  background: #febc2e;
+}
+
+.maximize {
+  background: #28c840;
+}
+
+.light:hover {
+  filter: brightness(1.15);
+}

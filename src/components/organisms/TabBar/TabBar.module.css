@@ -1,0 +1,50 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 16px;
+  flex: none;
+}
+
+.lights {
+  display: flex;
+  margin-right: 10px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 6px 0 12px;
+  border: 1px solid var(--border-toggle);
+  border-radius: 9px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.active {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--bg-tab-active);
+  color: var(--text-strong);
+}
+
+.tabButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.spacer {
+  flex: 1;
+  align-self: stretch;
+}

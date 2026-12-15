@@ -1,0 +1,36 @@
+:root {
+  --file-columns: minmax(0, 1fr) 68px 96px 92px;
+  --bg-app: #17181a;
+  --bg-panel: #1e1f23;
+  --bg-terminal: #0d0e10;
+  --bg-dialog: #232428;
+  --bg-selected: #2b2c31;
+  --bg-tab-active: #2f3035;
+  --bg-toggle-on: #34353a;
+  --bg-segment-on: #3a3b41;
+  --bg-control: rgba(255, 255, 255, 0.05);
+  --bg-track: rgba(255, 255, 255, 0.06);
+  --bg-hover: rgba(255, 255, 255, 0.07);
+  --bg-input: #17181a;
+  --bg-button: #26272b;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-divider: rgba(255, 255, 255, 0.07);
+  --border-toggle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --text-primary: #e8e9ec;
+  --text-strong: #f6f6f8;
+  --text-bright: #f1f2f4;
+  --text-body: #d5d7db;
+  --text-secondary: #c3c5cb;
+  --text-muted: #b4b6bd;
+  --text-dim: #9a9ca4;
+  --text-faint: #8e9098;
+  --accent: #3a68e0;
+  --blue: #7ba7ff;
+  --green: #4ade80;
+  --green-soft: #86efac;
+  --amber: #fbbf24;
+  --red-soft: #fca5a5;
+  --font-ui: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}

@@ -1,0 +1,19 @@
+.dot {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+
+.online {
+  background: var(--green);
+}
+
+.connecting {
+  background: var(--amber);
+}
+
+.offline,
+.closed {
+  border: 1.5px solid var(--text-faint);
+}
